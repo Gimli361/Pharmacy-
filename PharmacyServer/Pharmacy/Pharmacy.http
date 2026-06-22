@@ -1,0 +1,6 @@
+@Pharmacy_HostAddress = https://localhost:5152
+
+GET {{Pharmacy_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

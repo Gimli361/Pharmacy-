@@ -1,0 +1,39 @@
+services:
+  backend:
+    container_name: pharmacy_api
+    build:
+      context: ./PharmacyServer/Pharmacy
+      dockerfile: Dockerfile
+    ports:
+      - "5152:80"
+    environment:
+      - ConnectionStrings__Default=Server=host.docker.internal,1434;Database=PHARMACY;User Id=sa;Password=YOUR_SA_PASSWORD;TrustServerCertificate=True;
+    depends_on:
+      - db
+      
+
+  frontend:
+    container_name: pharmacy_client
+    build:
+      context: ./PharmacyClientApp/client-app
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pharmacy_db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YOUR_SA_PASSWORD
+
+    ports:
+    - "1433:1433"
+    volumes:
+    - db_data:/var/opt/mssql
+    - "C:/Program Files/Microsoft SQL Server/MSSQL15.SQLEXPRESS/MSSQL/Backup:/var/opt/mssql/backup"
+
+volumes:
+  db_data:
